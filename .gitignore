@@ -1,0 +1,5 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+data/raw/ons/geracao_*.parquet
+**/_tmp.parquet
