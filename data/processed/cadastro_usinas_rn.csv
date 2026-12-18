@@ -1,0 +1,65 @@
+id_ons,usina,regiao,lat,lon,capacidade_mw,lat_grade,lon_grade,ponto
+CJU_RN2ESSA,Conj. Serra de Santana,Interior,-6.053889,-36.498056,204.0,-6.0,-36.5,0
+CJU_RN4EMSD,Conj. Mossoró II,,-4.981389,-36.996667,407.935,-5.0,-37.0,1
+CJU_RN5ESMA,Conj. Serra do Mel A,Interior,-5.574764,-37.03146,587.055,-5.5,-37.0,2
+CJU_RN5ESMB,Conj. Serra do Mel B,Interior,-5.131425,-37.049532,478.8,-5.25,-37.0,3
+CJU_RN5ETGS,Conj. Serra do Tigre,Interior,-6.233501,-36.268023,621.0,-6.25,-36.25,4
+CJU_RNABR,Conj. Areia Branca,Litoral,-4.963689,-36.916961,50.4,-5.0,-37.0,1
+CJU_RNACA,Conj. Acauã,Interior,-6.1113345,-36.645479,109.2,-6.0,-36.75,5
+CJU_RNAFB,Conj. Afonso Bezerra,Interior,-5.324612,-36.506188,159.6,-5.25,-36.5,6
+CJU_RNAMZ,Conj. Amazonas,Litoral,-5.016667,-36.9375,250.485,-5.0,-37.0,1
+CJU_RNANE,Conj. Anemus,Interior,-6.205313,-36.593134,138.6,-6.25,-36.5,7
+CJU_RNAVD,Conj. Aventura,Litoral,-5.33508,-35.774947,105.0,-5.25,-35.75,8
+CJU_RNBFJ,Conj. Baixa do Feijão,Litoral,-5.35299,-36.050679,218.7,-5.25,-36.0,9
+CJU_RNBP1,Conj. Brisa Potiguar I,Litoral,-5.254889,-35.849083,180.9,-5.25,-35.75,8
+CJU_RNBSL,Conj. Bloco Sul,Litoral,-5.294071,-35.797937,155.4,-5.25,-35.75,8
+CJU_RNCA1,Conj. Calango 1,Interior,-6.045274,-36.536954,60.0,-6.0,-36.5,0
+CJU_RNCA2,Conj. Calango 2,Interior,-6.039104,-36.489338,90.0,-6.0,-36.5,0
+CJU_RNCA3,Conj. Calango 3,Interior,-6.039539,-36.489331,84.0,-6.0,-36.5,0
+CJU_RNCAD,Conj. Carcará II,Litoral,-4.981389,-36.996667,90.0,-5.0,-37.0,1
+CJU_RNCAJ1,Conj. Caju,Interior,-5.6862977,-36.2687218,685.8,-5.75,-36.25,10
+CJU_RNCDV,Conj. Campo dos Ventos,Litoral,-5.332889,-35.9455,105.6,-5.25,-36.0,9
+CJU_RNCMR,Conj. Cumaru,Litoral,-5.1615854,-35.8014432,205.8,-5.25,-35.75,8
+CJU_RNCNB,Conj. Carnaúbas,Litoral,-5.151389,-35.665,108.465,-5.25,-35.75,8
+CJU_RNCPD,Conj. Cabeço Preto II,Litoral,-5.475722,-35.985444,146.2,-5.5,-36.0,11
+CJU_RNCSER,Conj. Oeste Seridó,Interior,-6.786298,-36.669447,247.5,-6.75,-36.75,12
+CJU_RNCUT,Conj. Cutia,Litoral,-5.119361,-35.928867,312.9,-5.0,-36.0,13
+CJU_RNEMVD,Conj. Monte Verde,Interior,-5.44837,-36.20106,618.8,-5.5,-36.25,14
+CJU_RNFIG,Conj. Filgueira,Litoral,-4.981389,-36.996667,67.45,-5.0,-37.0,1
+CJU_RNGAM,Conj. Gameleira,Litoral,-5.24182797,-35.48799262,81.65,-5.25,-35.5,15
+CJU_RNJDA,Conj. Jandaíra I,Litoral,-5.4107666,-36.0191371,90.09,-5.5,-36.0,11
+CJU_RNJDT,Conj. Jandaíra III,Litoral,-5.4108145,-36.0188632,63.0,-5.5,-36.0,11
+CJU_RNJER,Conj. Jerusalém,Interior,-5.6596926,-36.1216979,260.4,-5.75,-36.0,16
+CJU_RNMAC,Conj. Macacos,Litoral,-5.398675,-35.848341,78.2,-5.5,-35.75,17
+CJU_RNMNR,Conj. Monte do Ronca,Litoral,-5.176287,-36.031974,256.41,-5.25,-36.0,9
+CJU_RNMNV,Conj. Mundo Novo,Litoral,-5.18538368867,-35.64932395471,103.5,-5.25,-35.75,8
+CJU_RNMOD,Conj. Modelo,Litoral,-5.420278,-35.896944,56.4,-5.5,-36.0,11
+CJU_RNMSC,Conj. Mangue Seco,Litoral,-5.172742,-36.359399,104.0,-5.25,-36.25,18
+CJU_RNMVD,Conj. Morro dos Ventos,Litoral,-5.373736,-35.884864,171.8,-5.25,-36.0,9
+CJU_RNMVT,Conj. Morro dos Ventos II,Litoral,-5.37155,-35.884986,89.16,-5.25,-36.0,9
+CJU_RNODA,Conj. Olho d'Água,Litoral,-5.064175,-35.977483,94.0,-5.0,-36.0,13
+CJU_RNRDV,Conj. Rio do Vento,Interior,-5.890822,-35.96082,504.0,-6.0,-36.0,19
+CJU_RNREN,Conj. Renascença,Litoral,-5.292111,-35.886385,150.0,-5.25,-36.0,9
+CJU_RNREV,Conj. Renascença V,Litoral,-5.272958,-35.868772,60.0,-5.25,-35.75,8
+CJU_RNRIA,Conj. Riachão,Litoral,-5.551706,-35.447243,145.8,-5.5,-35.5,20
+CJU_RNRVE,Conj. Rio do Vento Expansão,Interior,-5.8088278,-36.1132356,534.2,-5.75,-36.0,16
+CJU_RNSAB,Conj. Asa Branca,Litoral,-5.354814,-36.003442,160.0,-5.25,-36.0,9
+CJU_RNSAG,Conj. Santo Agostinho,Interior,-5.5753819,-36.2180057,434.0,-5.5,-36.25,14
+CJU_RNSDMA,Conj. Serra do Mel A,Litoral,-5.131425,-37.049532,375.69,-5.25,-37.0,3
+CJU_RNSDMB,Conj. Serra do Mel B,Litoral,-5.131425,-37.049532,273.0,-5.25,-37.0,3
+CJU_RNSDMX,Conj. Serra do Mel C,Litoral,-5.131425,-37.049532,268.31,-5.25,-37.0,3
+CJU_RNSM2A,Conj. Serra do Mel II A,Litoral,-5.2719718,-37.11385633,211.365,-5.25,-37.0,3
+CJU_RNSM2B,Conj. Serra do Mel II B,Litoral,-5.2719718,-37.11385633,205.8,-5.25,-37.0,3
+CJU_RNSMG,Conj. São Miguel,Litoral,-5.267217,-35.786178,60.375,-5.25,-35.75,8
+CJU_RNSMN,Conj. Santa Rosa Mundo Novo,Litoral,-5.91373216,-36.15622061,155.4,-6.0,-36.25,21
+CJU_RNSS2,Conj. Serra de Santana 1 e 2,Interior,-6.081667,-36.5775,96.0,-6.0,-36.5,0
+CJU_RNSS3,Conj. Serra de Santana 3,Interior,-6.053889,-36.498056,108.0,-6.0,-36.5,0
+CJU_RNSTC,Conj. Santa Clara,Litoral,-5.261185,-35.920164,188.0,-5.25,-36.0,9
+CJU_RNTSN,Conj. Terra Santa,Litoral,-5.256866,-36.057486,92.3,-5.25,-36.0,9
+CJU_RNUMR,Conj. Umari,Interior,-6.4060115,-35.7450845,202.5,-6.5,-35.75,22
+CJU_RNUVT,Conj. União dos Ventos,Litoral,-5.094167,-35.886111,234.7,-5.0,-36.0,13
+RNUAD,Alegria II,Litoral,-5.12430556,-36.38330556,100.65,-5.0,-36.5,23
+RNUAU,Alegria I,Litoral,-5.09435278,-36.36287521,51.0,-5.0,-36.25,24
+RNUERT,Rei dos Ventos 3,Litoral,-5.11899151,-36.16319865,60.12,-5.0,-36.25,24
+RNUERU,Rei dos Ventos 1,Litoral,-5.10086936,-36.20204622,58.45,-5.0,-36.25,24
+RNUES3,Miassaba 3,Litoral,-5.129444,-36.449722,68.47,-5.25,-36.5,6
