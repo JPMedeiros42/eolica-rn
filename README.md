@@ -26,6 +26,8 @@ Teste em 356 dias de 2026, sempre treinando só com o passado. Erro médio do co
 
 O modelo erra mais nos dias de corte muito alto: acima de 40 GWh, o erro médio da previsão para amanhã é de 12,9 GWh.
 
+Isso é o teste. Desde 28/12/2026, cada previsão publicada fica registrada e é comparada com o que o ONS apura depois, na [página de acertos](https://jpmedeiros42.github.io/eolica-rn/acertos.html).
+
 ## Como funciona
 
 ```mermaid
