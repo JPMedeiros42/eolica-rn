@@ -1,8 +1,10 @@
 name: Previsão diária
 on:
   schedule:
-    - cron: "0 16 * * *"   # 13h em Natal: o ONS costuma publicar os cortes da véspera por volta do meio-dia
-    - cron: "0 20 * * *"   # 17h em Natal: segunda chance, se o ONS atrasar
+    # Fora da hora cheia, quando o GitHub mais atrasa ou descarta tarefas agendadas
+    - cron: "17 16 * * *"   # 13h17 em Natal: o ONS costuma publicar os cortes da véspera por volta do meio-dia
+    - cron: "47 17 * * *"   # 14h47: segunda chance, se o GitHub ou o ONS atrasar
+    - cron: "23 20 * * *"   # 17h23: última chance do dia
   push:
     branches: [main]
     paths: ["curtailment/**", ".github/workflows/previsao.yml"]
