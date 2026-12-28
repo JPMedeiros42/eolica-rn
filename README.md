@@ -70,6 +70,6 @@ Depois abra http://localhost:8000.
 
 ## Autor
 
-João Pedro Medeiros Santos. Desenvolvido com apoio de IA (Claude), inclusive na escrita do código.
+João Pedro Medeiros Santos.
 
 Dados: [ONS](https://dados.ons.org.br/), [NOAA GFS](https://registry.opendata.aws/noaa-gfs-bdp-pds/), [IBGE](https://servicodados.ibge.gov.br/api/docs/malhas) e [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
