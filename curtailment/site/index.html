@@ -21,6 +21,7 @@
     <p id="fsub"></p>
     <div class="trio"><div><b id="fger"></b><span>vai para a rede</span></div><div><b id="fcor" class="c"></b><span>deve ser cortado</span></div><div><b id="fven"></b><span>vento às <i id="fhora"></i></span></div></div>
     <div id="gficha" class="g"></div>
+    <a class="porque" href="#motivos">Por que esse corte?</a>
   </aside>
   <div class="tempo">
     <div class="dias" role="group" aria-label="Dia da previsão"><button data-d="0">Hoje</button><button data-d="1" aria-pressed="true">Amanhã</button></div>
@@ -32,6 +33,14 @@
 <p class="legenda faixa"><span><i class="q ger"></i>geração prevista</span><span><i class="q cor"></i>corte previsto</span><span>Altura da torre = potência naquela hora. O rotor aponta para o vento e gira conforme a velocidade. Relevo ampliado 20 vezes e torres próximas levemente afastadas.</span></p>
 
 <main>
+<section class="faixa fundo" id="motivos">
+  <h2 id="hpq"></h2>
+  <p id="tpq"></p>
+  <div class="ferr"><select id="qual" aria-label="Escolher a usina"></select></div>
+  <div id="gpq"></div>
+  <p class="nota">O ponto de partida é o corte médio nos dados de treino para uma usina desse tamanho. Cada fator soma ou tira energia até chegar à previsão (valores SHAP). Isso explica o cálculo do modelo, não a causa oficial do corte, que só o ONS informa.</p>
+</section>
+
 <section class="faixa">
   <h2>As usinas que mais devem perder energia <span id="rdia"></span></h2>
   <div class="ferr"><input id="busca" type="search" placeholder="Buscar usina ou subestação" aria-label="Buscar usina ou subestação">

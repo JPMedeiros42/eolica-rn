@@ -47,6 +47,8 @@ flowchart LR
   E --> F[Site com mapa 3D]
 ```
 
+Ao clicar em uma usina, o site mostra quanto cada fator (vento, cortes recentes, dia da semana) somou ou tirou do corte previsto, com valores SHAP.
+
 O GitHub Actions roda tudo às 13h e publica no GitHub Pages, sem servidor. Os detalhes do código estão em [curtailment/README.md](curtailment/README.md).
 
 **Tecnologias:** Python, pandas, LightGBM, scikit-learn, JavaScript, three.js, GitHub Actions.

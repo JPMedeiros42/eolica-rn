@@ -44,6 +44,20 @@ function lista() {
 }
 $('lista').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; tudo(); scrollTo({ top: 0, behavior: 'smooth' }); } });
 
+const sinal = v => `${v < 0 ? '−' : '+'}${energia(Math.abs(v))}`;
+function motivos() {
+  if (!P.fatores) { $('motivos').hidden = true; document.querySelector('.porque').hidden = true; return; } // previsão gravada antes desta versão
+  const d = D(), v = sel == null ? d.porque[0].map((_, k) => soma(d.porque.map(u => u[k]))) : d.porque[sel], fim = soma(v), quem = sel == null ? 'no estado' : `em ${U[sel].nome}`;
+  const F = P.fatores.map((n, k) => [n, v[k + 1]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])), sobe = F.filter(f => f[1] > 0).sort((a, b) => b[1] - a[1])[0], desce = F.filter(f => f[1] < 0).sort((a, b) => a[1] - b[1])[0];
+  $('hpq').textContent = `Por que o modelo prevê ${energia(fim)} de corte ${quem}`;
+  $('tpq').textContent = `Em ${dma(d.data)}, ${[sobe && `o fator que mais aumenta o corte previsto é “${sobe[0].toLowerCase()}” (${sinal(sobe[1])})`, desce && `o que mais reduz é “${desce[0].toLowerCase()}” (${sinal(desce[1])})`].filter(Boolean).join(', e ')}.`;
+  let t = v[0]; const L = [['Ponto de partida', 0, t, energia(t), 'n']];
+  [...F, ['Ajuste pelos últimos 28 dias', v[v.length - 1]]].forEach(([n, x]) => { L.push([n, Math.min(t, t + x), Math.abs(x), sinal(x), x < 0 ? 'd' : 's']); t += x; });
+  L.push(['Corte previsto', 0, fim, energia(fim), 'f']);
+  const lo = Math.min(0, ...L.map(l => l[1])), mx = Math.max(...L.map(l => l[1] + l[2])) - lo || 1;
+  $('gpq').innerHTML = L.map(([n, a, w, txt, c]) => `<div class="pq ${c}"><span>${n}</span><span><i style="left:${100 * (a - lo) / mx}%;width:${100 * w / mx}%"></i></span><span>${txt}</span></div>`).join('');
+  $('qual').value = sel == null ? '' : sel;
+}
 function manchete() {
   const d = D(), p = soma(d.pot.flat()), c = soma(d.corte.flat()), h = d.corte[0].map((_, k) => soma(d.corte.map(u => u[k]))), pico = h.indexOf(Math.max(...h)), n = nomeDia(d), f = d.faixa_dia, w = venta(dia * 24 + pico);
   $('titulo').textContent = `${n === dma(d.data) ? 'Em ' + n : n}, o RN deve perder ${NF(100 * c / p)}% da energia do vento`;
@@ -80,13 +94,15 @@ function historico() {
   $('hcausa').textContent = `O que o ONS registrou como causa em ${A.ano}`; barras($('gcausa'), [['Sobra de energia no país (controle de frequência)', 100 * ca.frequencia / tc], ['Linhas de 500 kV que saem de Açu III', 100 * ca.acu / tc], ['Outras', 100 * ca.outras / tc]].sort((a, b) => b[1] - a[1]));
   $('huf').textContent = `${NF(100 * rn[1] / br)}% do corte eólico do Brasil foi no RN`; barras($('guf'), A.estados.slice(0, 6).map(e => [e[0], 100 * e[1] / br]), 'RN');
 }
-function tudo() { document.querySelectorAll('.dias button').forEach((b, i) => b.setAttribute('aria-pressed', i === dia)); mapa && mapa.escolher(sel); naHora(); manchete(); lista(); conf(); custo(); const t = document.querySelector('.topo').offsetHeight; document.querySelector('.palco').style.setProperty('--mt', t + 'px'); }
+function tudo() { document.querySelectorAll('.dias button').forEach((b, i) => b.setAttribute('aria-pressed', i === dia)); mapa && mapa.escolher(sel); naHora(); manchete(); motivos(); lista(); conf(); custo(); const t = document.querySelector('.topo').offsetHeight; document.querySelector('.palco').style.setProperty('--mt', t + 'px'); }
 
 document.querySelectorAll('.dias button').forEach((b, i) => b.addEventListener('click', () => { dia = i; tudo(); }));
 document.querySelectorAll('.vistas button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.vistas button').forEach(x => x.setAttribute('aria-pressed', x === b)); mapa && mapa.vista(b.dataset.v); }));
 $('hora').addEventListener('input', e => { hora = +e.target.value; naHora(); });
 $('tocar').addEventListener('click', () => { if (toca) { clearInterval(toca); toca = null; } else toca = setInterval(() => { hora = (hora + 1) % 24; naHora(); }, 900); $('tocar').textContent = toca ? 'Pausar' : 'Animar'; });
 $('limpar').addEventListener('click', () => { sel = null; tudo(); });
+$('qual').innerHTML = '<option value="">Todo o estado</option>' + U.map((u, i) => [u.nome, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}">${esc(n)}</option>`).join('');
+$('qual').addEventListener('change', e => { sel = e.target.value === '' ? null : +e.target.value; tudo(); });
 $('busca').addEventListener('input', lista); $('ordem').addEventListener('change', lista); $('mais').addEventListener('click', () => { todas = !todas; lista(); }); $('preco').addEventListener('input', custo);
 $('copiar').addEventListener('click', async () => { const d = D(), t = 'data;hora;usina;potencial_mw;corte_mw;chance\n' + U.flatMap((u, i) => d.pot[i].map((p, h) => [d.data, h, u.nome, p, d.corte[i][h], d.chance[i][h]].join(';').replace(/\./g, ','))).join('\n'); try { await navigator.clipboard.writeText(t); $('copiar').textContent = 'Copiado'; } catch { $('copiar').textContent = 'O navegador bloqueou a cópia'; } setTimeout(() => $('copiar').textContent = 'Copiar CSV', 2000); });
 $('rodape').textContent = `Previsão gerada em ${dma(P.gerado.slice(0, 10))} às ${P.gerado.slice(11)}, com cortes do ONS até ${dma(P.ons_ate)} e a rodada de vento de ${dma(P.rodada)}. ${U.filter(u => u.uf !== 'RN').map(u => u.nome).join(' e ')} ficam no Ceará, na divisa, mas o ONS os conta no RN porque se conectam aqui.`;
