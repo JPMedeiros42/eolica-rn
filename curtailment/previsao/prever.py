@@ -6,7 +6,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from . import atributos, dados, modelo
+from . import atributos, dados, modelo, registro
 
 
 def banda(tab, v):
@@ -69,6 +69,7 @@ def main():
         k, p = (g[f"prev_{q}"].iloc[0] * modelo.fator(hist, ro, hz, q) for q in ("corte", "pot"))
         linhas.append([str(tgt.date()), int(hz), round(min(k, p), 1), None if g.real_corte.isna().iloc[0] else round(g.real_corte.iloc[0], 1)])
     Path("site/data/historico.json").write_text(json.dumps(linhas))
+    registro.gravar(dias_saida, agora, real["corte"])
     for d in dias_saida:
         print(d["data"], "potencial", round(np.sum(d["pot"]) / 1000, 1), "GWh | corte", round(np.sum(d["corte"]) / 1000, 1), "GWh", d["faixa_dia"])
 

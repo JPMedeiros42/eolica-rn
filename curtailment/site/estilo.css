@@ -35,3 +35,8 @@ svg text{font:13px Figtree,sans-serif;fill:var(--ink2)}.ficha svg text{fill:#cfe
 .u{grid-template-columns:minmax(0,1fr) 84px 52px}.u .barra{grid-row:2;grid-column:1/-1}.u>span:nth-child(5){display:none}.cab .barra{display:none}}
 @media(max-width:520px){.grande{grid-template-columns:1fr}.vistas button{padding:0 10px}.h{grid-template-columns:110px 1fr 56px}}
 .palco::before{content:"";position:absolute;z-index:1;left:0;top:0;width:min(900px,100%);height:300px;pointer-events:none;background:radial-gradient(ellipse at 0 0,#073942 25%,#07394200 70%)}.topo,.vistas,.ficha,.tempo{z-index:2}@media(max-width:960px){.palco::before{display:none}.topo,.vistas,.ficha,.tempo{position:relative}}
+.chamada{margin-top:26px;font-weight:500}.capa{background:var(--mar);color:#fff;--linha:#ffffff55;padding-block:26px 34px}.capa h1{max-width:22ch;margin:18px 0 12px}.capa .dias{margin-top:18px;flex-wrap:wrap}
+#numeros:empty{display:none}#blocog{margin-top:30px}#tabela{margin-top:24px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--linha)}th{font-size:13px;font-weight:500;color:var(--ink2)}th:first-child,td:first-child,.some{text-align:left}td:not(:last-child){white-space:nowrap}th:last-child,td:last-child{text-align:left;padding-left:20px}
+.meses{max-width:760px}.meses .h{grid-template-columns:44px 1fr 48px 130px}.meses small{color:var(--ink2);font-size:13px}
+@media(max-width:620px){.some{display:none}th,td{padding:9px 4px;font-size:14px}th:last-child,td:last-child{padding-left:8px}.meses .h{grid-template-columns:36px 1fr 40px 118px;gap:8px}}

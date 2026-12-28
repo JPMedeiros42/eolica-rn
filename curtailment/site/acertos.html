@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Acertos da previsão de curtailment no RN</title>
+<meta name="description" content="Cada previsão de corte de energia eólica no RN que foi ao ar, comparada com o que o ONS registrou depois.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="faixa capa">
+  <p><a href="./">Voltar ao mapa</a></p>
+  <h1 id="titulo">Previsto e realizado</h1>
+  <p id="resumo">Carregando o registro…</p>
+  <div class="dias" role="group" aria-label="Quando a previsão foi feita"><button data-a="1">Feita na véspera</button><button data-a="0">Feita no próprio dia</button></div>
+</header>
+<main>
+<section class="faixa">
+  <h2>Previsões que foram ao ar</h2>
+  <div id="numeros" class="trio grande"></div>
+  <div id="blocog" hidden><h3>Corte por dia no RN (GWh)</h3><div id="gpub" class="g alto"></div></div>
+  <div id="tabela"></div>
+  <p class="nota">A faixa é onde o corte deveria cair em 80% dos dias. O valor realizado é o corte apurado pelo ONS, que sai no dia seguinte. Vale sempre a primeira previsão publicada para cada dia, e ela não é refeita. O <a href="https://github.com/JPMedeiros42/eolica-rn/commits/main/curtailment/modelos/publicadas.csv">histórico do arquivo no GitHub</a> mostra quando cada uma foi gravada.</p>
+</section>
+<section class="faixa fundo">
+  <h2 id="hteste"></h2>
+  <p id="tteste"></p>
+  <h3>Erro médio por dia em cada mês do teste (GWh)</h3>
+  <div id="gteste" class="meses"></div>
+</section>
+</main>
+<div class="dica" id="dicag" hidden></div>
+<script src="comum.js"></script><script src="acertos.js"></script>
+</body></html>

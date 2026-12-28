@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from previsao import atributos, modelo
+from previsao import atributos, modelo, registro
 from previsao.prever import banda
 
 RODADA = pd.Timestamp("2026-03-10")
@@ -63,3 +63,26 @@ def test_faixa_nao_fica_negativa_e_cobre_valores_altos():
     tabela = [[100, -80, 50], [500, -200, 300]]
     assert banda(tabela, 30) == (0.0, 80)
     assert banda(tabela, 9000) == (8800, 9300)
+
+
+def previsao_do_dia(data, corte):
+    return {"data": data, "corte": [[corte * 1000]], "pot": [[90000.0]], "faixa_dia": [corte - 5, corte + 5]}
+
+
+def test_registro_nao_reescreve_previsao_publicada():
+    """A segunda rodada do dia não troca o número que já foi ao ar, e o real entra só quando o ONS publica."""
+    real = pd.Series([10.0, 20.0], pd.to_datetime(["2026-03-08", "2026-03-09"]))
+    amanha = lambda corte, hora: registro.linhas([previsao_do_dia("2026-03-11", corte)], RODADA + pd.Timedelta(hours=hora), real)
+    r = registro.atualizar(amanha(30.0, 13), amanha(50.0, 17), real)
+    assert r[["corte", "publicado", "antecedencia"]].values.tolist() == [[30.0, "2026-03-10 13:00", 1]]
+    assert r.real.isna().all() and r.ultimo_dia[0] == 20 and r.media7[0] == 15
+    real[pd.Timestamp("2026-03-11")] = 33.0
+    depois = registro.atualizar(r, r.iloc[:0], real)
+    assert depois.real[0] == 33.0 and depois.corte[0] == 30.0
+
+
+def test_registro_ignora_dia_que_ja_acabou():
+    real = pd.Series([10.0], pd.to_datetime(["2026-03-08"]))
+    dias = [previsao_do_dia("2026-03-09", 20.0), previsao_do_dia("2026-03-10", 25.0)]
+    r = registro.linhas(dias, RODADA + pd.Timedelta(hours=9), real)
+    assert r[["data", "antecedencia"]].values.tolist() == [["2026-03-10", 0]]
