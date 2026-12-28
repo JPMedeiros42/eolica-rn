@@ -1,0 +1,7 @@
+eccodes
+lightgbm
+numpy
+pandas<4
+pyarrow
+requests
+scikit-learn

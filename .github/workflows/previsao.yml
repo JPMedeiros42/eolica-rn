@@ -1,0 +1,53 @@
+name: Previsão diária
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 13h em Natal: o ONS costuma publicar os cortes da véspera por volta do meio-dia
+    - cron: "0 20 * * *"   # 17h em Natal: segunda chance, se o ONS atrasar
+  push:
+    branches: [main]
+    paths: ["curtailment/**", ".github/workflows/previsao.yml"]
+  workflow_dispatch:
+    inputs:
+      treinar:
+        description: Treinar os modelos de novo antes de prever
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: previsao
+jobs:
+  prever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: curtailment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: curtailment/requirements.txt
+      - run: pip install -r requirements.txt
+      - if: ${{ inputs.treinar }}
+        run: python -m previsao.treinar
+      - run: python -m previsao.prever
+      - name: Guardar a previsão no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelos site/data
+          git diff --cached --quiet || (git commit -m "Previsão de $(date -u +%F)" && git pull --rebase && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: curtailment/site
+      - id: pages
+        uses: actions/deploy-pages@v4

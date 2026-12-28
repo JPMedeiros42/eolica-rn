@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Curtailment eólico no RN</title>
+<meta name="claude:search" content="Mapa 3D interativo do Rio Grande do Norte que prevê, hora a hora, quanto cada conjunto eólico deve gerar e quanto deve ser cortado (curtailment) hoje e amanhã. Tem vento animado, ranking de usinas, histórico de cortes, avaliação do modelo e cálculo de receita perdida. Painel de energia, dashboard, constrained-off.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="palco">
+  <div id="mapa" role="img" aria-label="Mapa 3D do Rio Grande do Norte com uma torre por conjunto eólico. Os mesmos números estão na tabela de usinas abaixo."></div>
+  <div id="rotulos" aria-hidden="true"></div>
+  <div class="topo">
+    <h1 id="titulo">Quanto vento o RN vai perder hoje e amanhã</h1>
+    <p id="resumo">Carregando a previsão…</p>
+  </div>
+  <div class="vistas" role="group" aria-label="Enquadramento do mapa">
+    <button data-v="estado" aria-pressed="true">Estado</button><button data-v="mato">João Câmara</button><button data-v="serra">Serra de Santana</button><button data-v="oeste">Mossoró</button>
+  </div>
+  <aside class="ficha" aria-live="polite">
+    <div class="fichatopo"><h2 id="fnome">Todo o estado</h2><button id="limpar" hidden>Ver o estado</button></div>
+    <p id="fsub"></p>
+    <div class="trio"><div><b id="fger"></b><span>vai para a rede</span></div><div><b id="fcor" class="c"></b><span>deve ser cortado</span></div><div><b id="fven"></b><span>vento às <i id="fhora"></i></span></div></div>
+    <div id="gficha" class="g"></div>
+  </aside>
+  <div class="tempo">
+    <div class="dias" role="group" aria-label="Dia da previsão"><button data-d="0">Hoje</button><button data-d="1" aria-pressed="true">Amanhã</button></div>
+    <button id="tocar" aria-label="Animar as horas">Animar</button>
+    <input id="hora" type="range" min="0" max="23" value="11" aria-label="Hora do dia"><output id="horat" for="hora">11h</output>
+  </div>
+  <div class="dica" id="dica" hidden></div>
+</header>
+<p class="legenda faixa"><span><i class="q ger"></i>geração prevista</span><span><i class="q cor"></i>corte previsto</span><span>Altura da torre = potência naquela hora. O rotor aponta para o vento e gira conforme a velocidade. Relevo ampliado 20 vezes e torres próximas levemente afastadas.</span></p>
+
+<main>
+<section class="faixa">
+  <h2>As usinas que mais devem perder energia <span id="rdia"></span></h2>
+  <div class="ferr"><input id="busca" type="search" placeholder="Buscar usina ou subestação" aria-label="Buscar usina ou subestação">
+    <select id="ordem" aria-label="Ordenar por"><option value="mwh">Maior corte em MWh</option><option value="pct">Maior corte em %</option><option value="ch">Maior chance de corte</option><option value="nome">Nome</option></select>
+    <button id="copiar">Copiar CSV</button></div>
+  <div id="lista"></div>
+  <button id="mais">Mostrar todas</button>
+</section>
+
+<section class="faixa fundo">
+  <h2 id="hconf">Quanto dá para confiar na previsão</h2>
+  <p id="tconf"></p>
+  <div class="dois"><div><h3>Corte por dia no RN: previsto e o que aconteceu (GWh)</h3><div id="ghist" class="g alto"></div></div>
+  <div><h3>Erro médio por dia, em GWh (menor é melhor)</h3><div id="gerro"></div><p class="nota" id="nerro"></p></div></div>
+</section>
+
+<section class="faixa">
+  <h2 id="hmes"></h2><p id="tmes"></p>
+  <h3>Energia eólica cortada no RN por mês e motivo (GWh)</h3><div id="gmes" class="g alto"></div>
+  <div class="dois">
+    <div><h3 id="hcalor"></h3><div id="gcalor" class="g alto"></div></div>
+    <div><h3 id="hcausa"></h3><div id="gcausa"></div><h3 id="huf"></h3><div id="guf"></div></div>
+  </div>
+</section>
+
+<section class="faixa fundo">
+  <h2>Quanto isso custa</h2>
+  <p>O preço muda de contrato para contrato, então ele é seu: escolha um valor em reais por MWh e veja a receita que deixa de entrar.</p>
+  <div class="preco"><label for="preco">Preço da energia</label><input id="preco" type="range" min="50" max="400" step="10" value="150"><output id="precot" for="preco"></output></div>
+  <div class="trio grande"><div><b id="r1" class="c"></b><span id="r1t"></span></div><div><b id="r2" class="c"></b><span id="r2t"></span></div><div><b id="r3" class="c"></b><span>por ano, a cada ponto percentual de corte evitado</span></div></div>
+  <p class="nota">R$ 150 é só um ponto de partida, não uma cotação. A conta não desconta ressarcimentos.</p>
+</section>
+
+<section class="faixa">
+  <h2>De onde vêm os números</h2>
+  <div class="tres">
+    <div><h3>Dados</h3><p>Os cortes são os oficiais do ONS (<a href="https://dados.ons.org.br/dataset/restricao_coff_eolica_usi">restrição por constrained-off</a>), de 30 em 30 minutos. O vento é o previsto a 100 m pelo <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">GFS, da NOAA</a>. O relevo vem dos Terrain Tiles e o contorno, do IBGE.</p></div>
+    <div><h3>Modelo</h3><p>São três modelos LightGBM: energia possível com aquele vento, energia cortada e chance de corte. Eles usam vento previsto, cortes recentes, hora, dia da semana, feriado, carga e solar no Nordeste. O nível é corrigido pelo acerto dos últimos 28 dias.</p></div>
+    <div><h3>Limites</h3><p>O modelo não sabe de manutenções programadas nem de falhas em linhas de transmissão. Oeste Seridó, Serra do Tigre e Umari ficam de fora porque não aparecem na base de cortes do ONS. A “energia cortada” é a estimativa do ONS, não uma medição. O potencial de uma usina soma a geração e essa estimativa.</p></div>
+  </div>
+  <p class="nota" id="rodape"></p>
+</section>
+</main>
+<div class="dica" id="dicag" hidden></div>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
+<script src="mapa.js"></script><script src="app.js"></script>
+</body></html>
