@@ -40,3 +40,6 @@ svg text{font:13px Figtree,sans-serif;fill:var(--ink2)}.ficha svg text{fill:#cfe
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--linha)}th{font-size:13px;font-weight:500;color:var(--ink2)}th:first-child,td:first-child,.some{text-align:left}td:not(:last-child){white-space:nowrap}th:last-child,td:last-child{text-align:left;padding-left:20px}
 .meses{max-width:760px}.meses .h{grid-template-columns:44px 1fr 48px 130px}.meses small{color:var(--ink2);font-size:13px}
 @media(max-width:620px){.some{display:none}th,td{padding:9px 4px;font-size:14px}th:last-child,td:last-child{padding-left:8px}.meses .h{grid-template-columns:36px 1fr 40px 118px;gap:8px}}
+.controles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px clamp(20px,3vw,44px);margin-top:22px;max-width:980px}.controles label{font-size:15px}.controles output{font-weight:700;float:right}.controles input,.controles select{display:block;width:100%;margin-top:4px}.capa select{background:var(--mar2)}#gvale .h{grid-template-columns:70px 1fr 48px 160px}
+@media(max-width:760px){.controles{grid-template-columns:1fr}#gvale .h{grid-template-columns:62px 1fr 40px}#gvale small{grid-column:2/-1}}
+@media(max-width:620px){#gmes.meses .h{grid-template-columns:36px 1fr 30px 138px}}

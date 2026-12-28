@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from previsao import atributos, modelo, registro
+from previsao import atributos, bateria, modelo, registro
 from previsao.prever import banda
 
 RODADA = pd.Timestamp("2026-03-10")
@@ -86,3 +86,17 @@ def test_registro_ignora_dia_que_ja_acabou():
     dias = [previsao_do_dia("2026-03-09", 20.0), previsao_do_dia("2026-03-10", 25.0)]
     r = registro.linhas(dias, RODADA + pd.Timedelta(hours=9), real)
     assert r[["data", "antecedencia"]].values.tolist() == [["2026-03-10", 0]]
+
+
+def test_bateria_guarda_perde_e_devolve():
+    """100 MWh, 25 MW: enche em 4 h de corte, devolve 85 MWh nas horas livres e ignora o corte depois de cheia."""
+    corte, potencial = [50] * 6 + [0] * 6, [100] * 12
+    guardada, entregue, receita = bateria.simular(corte, potencial, [10] * 6 + [200] * 6, 100)
+    assert guardada == 100
+    assert entregue == pytest.approx(85)
+    assert receita == pytest.approx(85 * 200)
+
+
+def test_bateria_nao_devolve_durante_o_corte():
+    assert bateria.simular([50] * 48, [100] * 48, [200] * 48, 100)[1:] == (0, 0)
+    assert bateria.simular([5] * 48, [100] * 48, [200] * 48, 100, limite=0.10)[0] == 0  # abaixo do limite não carrega

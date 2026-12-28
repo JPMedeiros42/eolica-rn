@@ -28,6 +28,14 @@ O modelo erra mais nos dias de corte muito alto: acima de 40 GWh, o erro médio 
 
 Isso é o teste. Desde 28/12/2026, cada previsão publicada fica registrada e é comparada com o que o ONS apura depois, na [página de acertos](https://jpmedeiros42.github.io/eolica-rn/acertos.html).
 
+## Vale a pena guardar em baterias?
+
+Só com a energia cortada, não. O [simulador](https://jpmedeiros42.github.io/eolica-rn/bateria.html) usa um ano de dados do ONS e uma bateria de 1 GWh e 4 horas:
+
+- Ela aproveitaria 2,3% do corte e devolveria 206 GWh à rede no ano.
+- A venda dessa energia cobriria cerca de 24% do custo anual, tomando como custo a receita contratada nos leilões de baterias de dezembro de 2026.
+- O maior limite é a falta de espaço para devolver a energia: em agosto, só 3% das horas ficaram sem corte.
+
 ## Como funciona
 
 ```mermaid

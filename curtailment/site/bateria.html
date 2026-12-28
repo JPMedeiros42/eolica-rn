@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Simulador de bateria para o curtailment no RN</title>
+<meta name="description" content="Escolha o tamanho da bateria e veja quanto da energia eólica cortada no RN ela aproveitaria em um ano, e se a venda dessa energia pagaria o custo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="faixa capa">
+  <p><a href="./">Voltar ao mapa</a></p>
+  <h1 id="titulo">E se o RN guardasse a energia cortada?</h1>
+  <p id="resumo" aria-live="polite">Carregando a simulação…</p>
+  <div class="controles">
+    <label>Tamanho da bateria <output id="tamt"></output><input id="tam" type="range" min="0" max="10" step="1" value="1"></label>
+    <label>Custo por ano <output id="custot"></output><input id="custo" type="range" min="20" max="300" step="1" value="199"></label>
+    <label>Quando ela devolve a energia<select id="regra"><option value="0.01">Só quando não há corte</option><option value="0.1">Também com corte de até 10%</option></select></label>
+  </div>
+</header>
+<main>
+<section class="faixa">
+  <h2>O que a bateria faria em um ano</h2>
+  <div id="numeros" class="trio grande"></div>
+</section>
+<section class="faixa fundo">
+  <h2 id="hmes"></h2>
+  <p id="tmes"></p>
+  <div class="dois">
+    <div><h3>Quantas vezes a bateria encheria em cada mês</h3><div id="gmes" class="meses"></div></div>
+    <div><h3>Parte do corte aproveitada, por tamanho da bateria (%)</h3><div id="gcurva" class="g alto"></div></div>
+  </div>
+</section>
+<section class="faixa">
+  <h2 id="hvale"></h2>
+  <p id="tvale"></p>
+  <div id="gvale" class="meses"></div>
+  <p class="nota">O leilão de baterias de dezembro de 2026 paga pela disponibilidade: um valor fixo por ano para a bateria estar pronta quando o sistema precisar. É essa receita, e não a energia cortada, que sustenta os projetos contratados.</p>
+</section>
+<section class="faixa fundo">
+  <h2>Como a conta é feita</h2>
+  <div class="tres">
+    <div><h3>Energia</h3><p id="penergia"></p></div>
+    <div><h3>Preço e custo</h3><p>O preço de venda é uma estimativa: o <a href="https://dados.ons.org.br/dataset/cmo-semi-horario">custo marginal do ONS</a> no Nordeste, hora a hora, dentro do piso e do teto da Aneel para 2026 (R$ 57,31 e R$ 1.611,04 por MWh). O custo inicial, de R$ 199 mil por MWh ao ano, é a receita média contratada nos <a href="https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/com-alta-competitividade-leilao-de-baterias-contrata-3-gw-e-garante-r-20-bilhoes-em-investimentos">dois leilões de dezembro de 2026</a>, dividida por 4 horas.</p></div>
+    <div><h3>Limites</h3><p>A conta trata o estado como um ponto só. Na prática, a bateria fica em um lugar e pode esbarrar em uma linha cheia. Ausência de corte é só um sinal de que há espaço na rede. Impostos, desgaste e tarifas de uso da rede ficam de fora. A bateria simulada não escolhe as horas mais caras.</p></div>
+  </div>
+</section>
+</main>
+<div class="dica" id="dicag" hidden></div>
+<script src="comum.js"></script><script src="bateria.js"></script>
+</body></html>
