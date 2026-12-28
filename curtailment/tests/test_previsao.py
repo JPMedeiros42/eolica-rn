@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from previsao import atributos, bateria, modelo, registro
+from previsao import atributos, bateria, explicar, modelo, registro
 from previsao.prever import banda
 
 RODADA = pd.Timestamp("2026-03-10")
@@ -100,3 +100,16 @@ def test_bateria_guarda_perde_e_devolve():
 def test_bateria_nao_devolve_durante_o_corte():
     assert bateria.simular([50] * 48, [100] * 48, [200] * 48, 100)[1:] == (0, 0)
     assert bateria.simular([5] * 48, [100] * 48, [200] * 48, 100, limite=0.10)[0] == 0  # abaixo do limite não carrega
+
+
+def test_explicacao_soma_o_corte_publicado(entrada):
+    """Toda entrada do modelo tem um fator, e as partes somam exatamente o corte que vai para o site."""
+    f = atributos.montar(*entrada)
+    colunas = [c for c in f if c not in atributos.FORA]
+    sorteio = np.random.default_rng(2)
+    contrib, u, cap = sorteio.normal(size=(len(f), len(colunas) + 1)), f.u.values, np.array([100.0, 200.0])
+    corte = sorteio.uniform(0, 50, len(f))
+    partes = explicar.por_usina(contrib, colunas, corte, u, cap)
+    assert partes.shape == (2, len(explicar.FATORES) + 2)
+    assert partes.sum(1) == pytest.approx([corte[u == i].sum() for i in (0, 1)])
+    assert explicar.grupo("u") != explicar.grupo("wu")

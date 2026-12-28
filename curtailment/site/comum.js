@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i), NF = (v, c = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
 const soma = a => a.reduce((x, y) => x + y, 0), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const MES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' '), SEM = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
-const energia = m => m >= 1000 ? NF(m / 1000, 1) + ' GWh' : NF(m) + ' MWh', dma = s => s.slice(8) + '/' + s.slice(5, 7);
+const energia = m => m >= 1000 ? NF(m / 1000, 1) + '\u00a0GWh' : NF(m) + '\u00a0MWh', dma = s => s.slice(8) + '/' + s.slice(5, 7);
 
 const obsG = new ResizeObserver(es => es.forEach(e => e.target._f && e.target._f()));
 const grafico = (el, f) => { el._f = () => { const w = el.clientWidth, h = el.clientHeight; if (w) el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(el.dataset.t || '')}">${f(w, h)}</svg>`; }; el._f(); obsG.observe(el); };
